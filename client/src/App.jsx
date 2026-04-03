@@ -62,7 +62,7 @@ const [authForm, setAuthForm] = useState({
     setLoading(true);
 
     const response = await fetch(
-      `http://localhost:5000/students?page=${page}&limit=5`
+      `https://student-management-backend-dawz.onrender.com/students?page=${page}&limit=5`
     );
 
     const data = await response.json();
@@ -159,14 +159,14 @@ const [authForm, setAuthForm] = useState({
 
     if (editingStudentId) {
       response = await fetch(
-        `http://localhost:5000/students/${editingStudentId}`,
+        `https://student-management-backend-dawz.onrender.com/students/${editingStudentId}`,
         {
           method: "PUT",
           body: formDataToSend, // 
         }
       );
     } else {
-      response = await fetch("http://localhost:5000/students", {
+      response = await fetch("https://student-management-backend-dawz.onrender.com/students", {
         method: "POST",
         body: formDataToSend, 
       });
@@ -225,7 +225,7 @@ setActivities((prev) => [activityMessage, ...prev.slice(0, 4)]);
     if (!confirmDelete) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/students/${id}`, {
+      const response = await fetch(`https://student-management-backend-dawz.onrender.com/students/${id}`, {
         method: "DELETE",
       });
 
@@ -292,8 +292,8 @@ const handleAuthSubmit = async (e) => {
   try {
     const endpoint =
       authMode === "login"
-        ? "http://localhost:5000/api/auth/login"
-        : "http://localhost:5000/api/auth/register";
+        ? "https://student-management-backend-dawz.onrender.com/api/auth/login"
+        : "https://student-management-backend-dawz.onrender.com/api/auth/register";
 
     const payload =
       authMode === "login"
@@ -540,7 +540,7 @@ if (!userInfo) {
   <td>
     {student.image ? (
       <img
-        src={`http://localhost:5000${student.image}`}
+        src={`https://student-management-backend-dawz.onrender.com${student.image}`}
         alt={student.name}
         className="student-photo"
       />
@@ -667,7 +667,7 @@ if (!userInfo) {
     <label>Current Profile Image</label>
 
     <img
-      src={`http://localhost:5000${formData.existingImage}`}
+      src={`https://student-management-backend-dawz.onrender.com${formData.existingImage}`}
       alt="Current"
       className="student-photo"
     />
